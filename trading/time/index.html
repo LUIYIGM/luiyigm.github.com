@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sesiones de Mercado XAUUSD — NY, Londres y Asia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-gold">XAUUSD • SESIONES</span>
+        <div>
+          <h1>Reloj de Aperturas y Cierres: NY, Londres y Asia</h1>
+          <p class="subtitle">Estado en tiempo real, cuenta regresiva de apertura y cierre para tu operativa en Oro</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="clock-pill">
+          <span class="pill-label">Hora NY</span>
+          <strong id="clock-ny">--:--:--</strong>
+        </div>
+        <div class="clock-pill">
+          <span class="pill-label">Hora Local</span>
+          <strong id="clock-local">--:--:--</strong>
+        </div>
+        <div class="tz-switch" role="group" aria-label="Zona horaria de horarios">
+          <button type="button" id="btn-tz-ny" class="active">Ver en NY</button>
+          <button type="button" id="btn-tz-local">Ver en Local</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="summary-banner" id="summary-banner">
+      <div class="summary-left">
+        <span class="kicker">PANORAMA DE MERCADO</span>
+        <h2 id="summary-title">Calculando estado de sesiones...</h2>
+        <p id="summary-desc">Sincronizando horarios de Nueva York, Londres y Asia.</p>
+      </div>
+      <div class="summary-right">
+        <span class="kicker">PRÓXIMO EVENTO</span>
+        <strong id="next-event-text">--</strong>
+      </div>
+    </section>
+
+    <main class="sessions-grid" id="sessions-grid"></main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

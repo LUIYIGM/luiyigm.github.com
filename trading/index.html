@@ -3,43 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hub Trading — AMD + iFVG + Liquidez</title>
+  <title>XAUUSD Desk — Terminal & Módulos de Trading</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="tag-repo">luiyigm.github.io/trading</span>
-      <div>
-        <h1>Centro de Herramientas de Trading</h1>
-        <p>Acceso directo a todas las aplicaciones y módulos dentro de la carpeta <code>trading/</code></p>
-      </div>
-    </div>
-
-    <div class="toolbar">
-      <input type="search" id="search-input" placeholder="Buscar herramienta o carpeta..." />
-      <div class="filter-group" id="filter-group">
-        <button data-filter="all" class="active">Todas</button>
-        <button data-filter="herramientas">Herramientas</button>
-        <button data-filter="oro">Oro / Escáner</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="cards-grid" id="apps-grid"></section>
-
-    <section class="preview-section" id="preview-section" hidden>
-      <div class="preview-header">
-        <span id="preview-title">Vista previa</span>
-        <div class="preview-actions">
-          <a id="preview-external" href="#" target="_blank" rel="noopener noreferrer">Abrir en nueva pestaña ↗</a>
-          <button id="close-preview" type="button">Cerrar</button>
+  <div class="desk-shell">
+    <!-- Barra superior estilo terminal -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="ticker-chip">
+          <span class="pulse-dot"></span>
+          <span>XAUUSD</span>
+        </div>
+        <div>
+          <h1>XAUUSD Execution &amp; AMD Desk</h1>
+          <p class="subtitle">Arquitectura de módulos: AMD • Barrido de Liquidez • iFVG • Killzones</p>
         </div>
       </div>
-      <iframe id="preview-frame" title="Vista previa de herramienta"></iframe>
+
+      <div class="telemetry-bar">
+        <div class="telemetry-item">
+          <span class="t-label">NY TIME</span>
+          <strong id="desk-ny-clock">--:--:--</strong>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">MÓDULOS</span>
+          <strong id="desk-module-count">7</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de búsqueda y filtros -->
+    <section class="filter-bar">
+      <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Buscar carpeta o módulo (ej. 1, 2, 3, all, amd, terminal, time)..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filter-tabs" id="filter-group" role="tablist" aria-label="Filtrar módulos">
+        <button type="button" data-filter="all" class="active">Todos</button>
+        <button type="button" data-filter="herramientas">Protocolos y Entrenamiento</button>
+        <button type="button" data-filter="oro">Radar, Terminal y Horarios</button>
+      </div>
     </section>
-  </main>
+
+    <!-- Grid de subcarpetas -->
+    <main class="cards-grid" id="apps-grid"></main>
+
+    <!-- Visor embebido -->
+    <section class="preview-drawer" id="preview-section" hidden>
+      <div class="preview-head">
+        <div class="preview-title-wrap">
+          <span class="preview-dot"></span>
+          <span id="preview-title">Vista previa del módulo</span>
+        </div>
+        <div class="preview-controls">
+          <a id="preview-external" href="#" target="_blank" rel="noopener noreferrer">
+            Abrir pestaña ↗
+          </a>
+          <button type="button" id="close-preview">Cerrar</button>
+        </div>
+      </div>
+      <iframe id="preview-frame" title="Visor de módulo de trading"></iframe>
+    </section>
+  </div>
 
   <script src="app.js"></script>
 </body>

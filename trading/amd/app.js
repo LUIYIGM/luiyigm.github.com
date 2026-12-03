@@ -8,9 +8,63 @@ const TF_LIST = [
   { label: "1D", interval: "1day", tvInterval: "D" }
 ];
 
-// Cargar Gráfico en Vivo de TradingView para XAUUSD
+let soundEnabled = true;
+let lastAlertKey = "NONE";
+let audioCtx = null;
+
+function getAudioContext() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
+
+function playEntrySound(direction = "BUY") {
+  if (!soundEnabled) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
+
+  const notes = direction === "SELL" ? [660, 520, 390] : [523.25, 659.25, 783.99];
+  const now = ctx.currentTime;
+
+  notes.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now + i * 0.14);
+
+    gain.gain.setValueAtTime(0.001, now + i * 0.14);
+    gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.14 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.13);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now + i * 0.14);
+    osc.stop(now + i * 0.14 + 0.14);
+  });
+}
+
+document.getElementById("sound-toggle-btn")?.addEventListener("click", (e) => {
+  soundEnabled = !soundEnabled;
+  getAudioContext();
+  e.target.textContent = soundEnabled ? "🔊 Sonido: ON" : "🔇 Sonido: OFF";
+  e.target.className = soundEnabled ? "sound-on" : "sound-off";
+});
+
+document.getElementById("test-sound-btn")?.addEventListener("click", () => {
+  const prevState = soundEnabled;
+  soundEnabled = true;
+  playEntrySound("BUY");
+  soundEnabled = prevState;
+});
+
 function loadTradingView(tvInterval = "1") {
   const container = document.getElementById("tv_chart_container");
+  if (!container) return;
   container.innerHTML = "";
   if (typeof TradingView === "undefined") return;
 
@@ -30,28 +84,28 @@ function loadTradingView(tvInterval = "1") {
   });
 }
 
-document.querySelectorAll("#tf-buttons button").forEach(btn => {
+document.querySelectorAll("#tf-buttons button").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll("#tf-buttons button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#tf-buttons button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     loadTradingView(btn.dataset.tf);
   });
 });
 
-// Reloj NY
 function updateClock() {
+  const clockEl = document.getElementById("ny-clock");
+  if (!clockEl) return;
   const ny = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
-  document.getElementById("ny-clock").textContent = ny.toTimeString().split(" ")[0] + " NY";
+  clockEl.textContent = ny.toTimeString().split(" ")[0] + " NY";
 }
 setInterval(updateClock, 1000);
 updateClock();
 
-// Genera velas de respaldo si no hay API key o falla la conexión
 function generateFallbackCandles(count = 35, seedOffset = 0) {
   let price = 2740 + seedOffset;
   const candles = [];
   for (let i = 0; i < count; i++) {
-    let move = (Math.sin(i * 0.6 + seedOffset) * 2.2) + ((i % 7 === 0 ? -1 : 1) * 1.4);
+    let move = Math.sin(i * 0.6 + seedOffset) * 2.2 + (i % 7 === 0 ? -1 : 1) * 1.4;
     if (i === count - 5) move = -9.5;
     if (i === count - 3) move = 11.0;
     if (i === count - 2) move = -2.5;
@@ -74,7 +128,7 @@ async function fetchCandles(interval, apiKey, idx) {
     const res = await fetch(url);
     const data = await res.json();
     if (data.status === "ok" && Array.isArray(data.values)) {
-      const candles = data.values.reverse().map(v => ({
+      const candles = data.values.reverse().map((v) => ({
         open: parseFloat(v.open),
         high: parseFloat(v.high),
         low: parseFloat(v.low),
@@ -94,13 +148,13 @@ function analyzeCandles(candles) {
   const prev = candles[n - 2];
   const prev2 = candles[n - 3];
 
-  const rangeHigh = Math.max(...prevWindow.map(c => c.high));
-  const rangeLow = Math.min(...prevWindow.map(c => c.low));
+  const rangeHigh = Math.max(...prevWindow.map((c) => c.high));
+  const rangeLow = Math.min(...prevWindow.map((c) => c.low));
   const avgRange = recent.reduce((acc, c) => acc + (c.high - c.low), 0) / recent.length;
   const lastRange = last.high - last.low;
 
-  const sweptLow = recent.some(c => c.low < rangeLow && c.close > rangeLow);
-  const sweptHigh = recent.some(c => c.high > rangeHigh && c.close < rangeHigh);
+  const sweptLow = recent.some((c) => c.low < rangeLow && c.close > rangeLow);
+  const sweptHigh = recent.some((c) => c.high > rangeHigh && c.close < rangeHigh);
 
   const bullishIFVG = prev2.close < prev2.open && last.close > last.open && last.close > prev.high;
   const bearishIFVG = prev2.close > prev2.open && last.close < last.open && last.close < prev.low;
@@ -116,7 +170,7 @@ function analyzeCandles(candles) {
     phaseText = "Distribución (D)";
     eventText = "Expansión hacia DOL";
     direction = bullishIFVG ? "BUY" : "SELL";
-    action = direction === "BUY" ? "BUSCAR BUY" : "BUSCAR SELL";
+    action = direction === "BUY" ? "BUSCAR BUY XAUUSD" : "BUSCAR SELL XAUUSD";
   } else if (bullishIFVG || bearishIFVG) {
     phase = "D";
     phaseText = "Distribución (D)";
@@ -129,49 +183,54 @@ function analyzeCandles(candles) {
     eventText = "Barrido de Liquidez";
     direction = sweptLow ? "BUY (potencial)" : "SELL (potencial)";
     action = "NO ENTRAR AÚN (Esperar iFVG)";
-  } else {
-    phase = "A";
-    phaseText = "Acumulación (A)";
-    eventText = "Construyendo Liquidez";
-    direction = "NEUTRAL";
-    action = "NO ENTRAR (Rango)";
   }
 
   return { phase, phaseText, eventText, direction, action };
 }
 
 function updateGlobalDecision(results) {
-  const m15 = results.find(r => r.label === "M15");
-  const m5 = results.find(r => r.label === "M5");
-  const h1 = results.find(r => r.label === "H1");
+  const m15 = results.find((r) => r.label === "M15") || results[0];
+  const m5 = results.find((r) => r.label === "M5") || results[0];
+  const h1 = results.find((r) => r.label === "H1") || results[0];
 
   const banner = document.getElementById("signal-banner");
   const actionEl = document.getElementById("signal-action");
   const reasonEl = document.getElementById("signal-reason");
 
   const signals = [m5?.direction, m15?.direction, h1?.direction];
-  const hasBuy = signals.some(d => d && d.startsWith("BUY"));
-  const hasSell = signals.some(d => d && d.startsWith("SELL"));
+  const hasBuy = signals.some((d) => d && d.startsWith("BUY"));
+  const hasSell = signals.some((d) => d && d.startsWith("SELL"));
 
   if (hasBuy && !hasSell && (m5?.eventText.includes("iFVG") || m15?.eventText.includes("iFVG") || m5?.eventText.includes("Expansión"))) {
-    banner.className = "signal-banner buy";
-    actionEl.textContent = "🟢 SÍ PUEDES ENTRAR → BUY (COMPRAS)";
-    reasonEl.textContent = `Confirmación alcista en ejecución (M5: ${m5.eventText} | M15: ${m15.eventText} | H1: ${h1.phaseText}).`;
+    if (banner) banner.className = "signal-banner buy";
+    if (actionEl) actionEl.textContent = "🟢 XAUUSD ENTRAR → BUY (COMPRAS)";
+    if (reasonEl) reasonEl.textContent = `Confirmación alcista en XAUUSD (M5: ${m5.eventText} | M15: ${m15.eventText} | H1: ${h1.phaseText}).`;
+    const alertKey = `XAUUSD_BUY_${m5.eventText}_${m15.eventText}`;
+    if (lastAlertKey !== alertKey) {
+      lastAlertKey = alertKey;
+      playEntrySound("BUY");
+    }
   } else if (hasSell && !hasBuy && (m5?.eventText.includes("iFVG") || m15?.eventText.includes("iFVG") || m5?.eventText.includes("Expansión"))) {
-    banner.className = "signal-banner sell";
-    actionEl.textContent = "🔴 SÍ PUEDES ENTRAR → SELL (VENTAS)";
-    reasonEl.textContent = `Confirmación bajista en ejecución (M5: ${m5.eventText} | M15: ${m15.eventText} | H1: ${h1.phaseText}).`;
+    if (banner) banner.className = "signal-banner sell";
+    if (actionEl) actionEl.textContent = "🔴 XAUUSD ENTRAR → SELL (VENTAS)";
+    if (reasonEl) reasonEl.textContent = `Confirmación bajista en XAUUSD (M5: ${m5.eventText} | M15: ${m15.eventText} | H1: ${h1.phaseText}).`;
+    const alertKey = `XAUUSD_SELL_${m5.eventText}_${m15.eventText}`;
+    if (lastAlertKey !== alertKey) {
+      lastAlertKey = alertKey;
+      playEntrySound("SELL");
+    }
   } else {
-    banner.className = "signal-banner wait";
-    actionEl.textContent = "🔵 NO ENTRAR TODAVÍA → ESPERAR";
-    reasonEl.textContent = `Estado actual en M5 (${m5.phaseText} - ${m5.eventText}) y M15 (${m15.phaseText} - ${m15.eventText}). Espera barrido + cierre con iFVG.`;
+    lastAlertKey = "NONE";
+    if (banner) banner.className = "signal-banner wait";
+    if (actionEl) actionEl.textContent = "🔵 XAUUSD NO ENTRAR TODAVÍA → ESPERAR";
+    if (reasonEl) reasonEl.textContent = `XAUUSD en M5 (${m5.phaseText} - ${m5.eventText}) y M15 (${m15.phaseText} - ${m15.eventText}). Espera barrido + iFVG.`;
   }
 }
 
 async function runScan() {
-  const apiKey = document.getElementById("api-key-input").value.trim();
+  const apiKey = document.getElementById("api-key-input")?.value.trim() || "";
   const tbody = document.getElementById("auto-table-body");
-  tbody.innerHTML = "";
+  if (tbody) tbody.innerHTML = "";
 
   let anyLive = false;
   const results = [];
@@ -190,26 +249,37 @@ async function runScan() {
       ? "dir-sell"
       : "dir-none";
 
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><strong>${tf.label}</strong></td>
-      <td><span class="pill p-${analysis.phase}">${analysis.phaseText}</span></td>
-      <td>${analysis.eventText}</td>
-      <td class="${dirClass}">${analysis.direction}</td>
-      <td><strong>${analysis.action}</strong></td>
-    `;
-    tbody.appendChild(tr);
+    if (tbody) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${tf.label}</strong></td>
+        <td><span class="pill p-${analysis.phase}">${analysis.phaseText}</span></td>
+        <td>${analysis.eventText}</td>
+        <td class="${dirClass}">${analysis.direction}</td>
+        <td><strong>${analysis.action}</strong></td>
+      `;
+      tbody.appendChild(tr);
+    }
   }
 
-  document.getElementById("data-source-badge").textContent = anyLive
-    ? "🟢 Datos en vivo (Twelve Data)"
-    : "🟡 Modo Simulación / Respaldo (sin API Key)";
+  const badge = document.getElementById("data-source-badge");
+  if (badge) {
+    badge.textContent = anyLive
+      ? "🟢 XAUUSD en vivo (Twelve Data)"
+      : "🟡 XAUUSD Simulación / Respaldo";
+  }
 
-  document.getElementById("last-scan").textContent = "Último escaneo: " + new Date().toLocaleTimeString();
+  const lastScan = document.getElementById("last-scan");
+  if (lastScan) lastScan.textContent = "Último escaneo: " + new Date().toLocaleTimeString();
+
   updateGlobalDecision(results);
 }
 
-document.getElementById("scan-btn").addEventListener("click", runScan);
+document.getElementById("scan-btn")?.addEventListener("click", () => {
+  getAudioContext();
+  runScan();
+});
+
 loadTradingView("1");
 runScan();
 setInterval(runScan, 60000);

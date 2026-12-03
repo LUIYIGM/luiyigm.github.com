@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hub Trading — AMD + iFVG + Liquidez</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="tag-repo">luiyigm.github.io/trading</span>
+      <div>
+        <h1>Centro de Herramientas de Trading</h1>
+        <p>Acceso directo a todas las aplicaciones y módulos dentro de la carpeta <code>trading/</code></p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="Buscar herramienta o carpeta..." />
+      <div class="filter-group" id="filter-group">
+        <button data-filter="all" class="active">Todas</button>
+        <button data-filter="herramientas">Herramientas</button>
+        <button data-filter="oro">Oro / Escáner</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards-grid" id="apps-grid"></section>
+
+    <section class="preview-section" id="preview-section" hidden>
+      <div class="preview-header">
+        <span id="preview-title">Vista previa</span>
+        <div class="preview-actions">
+          <a id="preview-external" href="#" target="_blank" rel="noopener noreferrer">Abrir en nueva pestaña ↗</a>
+          <button id="close-preview" type="button">Cerrar</button>
+        </div>
+      </div>
+      <iframe id="preview-frame" title="Vista previa de herramienta"></iframe>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Maestra XAUUSD — Patrones, Señal y Gestión</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra Superior -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="gold-tag">XAUUSD • ORO</span>
+      <div>
+        <h1>Terminal Maestra AMD + iFVG + Liquidez</h1>
+        <small>Detección de patrones, filtro de no-entrada y cálculo operativo completo</small>
+      </div>
+    </div>
+
+    <div class="controls-bar">
+      <input type="text" id="api-key-input" placeholder="API Key Twelve Data (opcional)" />
+      <button id="scan-btn" class="btn-primary">Escanear Ahora</button>
+      <button id="sound-btn" class="btn-sound on">🔊 Sonido: ON</button>
+      <button id="test-sound-btn" class="btn-ghost">Probar tono</button>
+      <span id="source-badge" class="badge">Iniciando...</span>
+    </div>
+  </header>
+
+  <!-- Panel Central de Decisión: Qué pasa, Señal o Por qué NO entrar -->
+  <section id="decision-card" class="decision-card wait">
+    <div class="decision-main">
+      <div class="decision-meta">
+        <span class="kicker">DIAGNÓSTICO EN TIEMPO REAL</span>
+        <span id="kz-pill" class="kz-pill">Calculando Killzone...</span>
+      </div>
+      <h2 id="decision-title">ANALIZANDO ESTRUCTURA DEL ORO...</h2>
+      <p id="decision-what"><strong>Qué está pasando ahora:</strong> Escaneando velas en M1, M5, M15, M30, H1, H4 y 1D...</p>
+      <p id="decision-why" class="why-box"><strong>Filtro operativo:</strong> Evaluando condiciones de entrada...</p>
+    </div>
+
+    <div class="decision-clock">
+      <div id="ny-clock">--:--:-- NY</div>
+      <div id="price-live">Precio ref: --</div>
+      <div id="scan-time">Actualizado: --</div>
+    </div>
+  </section>
+
+  <!-- Fila 1: Gráfico en Vivo + Plan de Trade Automático -->
+  <main class="grid-main">
+    <section class="panel chart-panel">
+      <div class="panel-header">
+        <h2>1. Gráfico en Tiempo Real (XAUUSD)</h2>
+        <div class="tf-tabs" id="tf-tabs">
+          <button data-tf="1" class="active">M1</button>
+          <button data-tf="5">M5</button>
+          <button data-tf="15">M15</button>
+          <button data-tf="30">M30</button>
+          <button data-tf="60">H1</button>
+          <button data-tf="240">H4</button>
+          <button data-tf="D">1D</button>
+        </div>
+      </div>
+      <div id="tv_chart" class="tv-frame"></div>
+    </section>
+
+    <section class="panel trade-panel">
+      <div class="panel-header">
+        <h2>2. Datos Clave para tu Trade</h2>
+      </div>
+
+      <!-- Parámetros de Cuenta -->
+      <div class="account-inputs">
+        <div>
+          <label>Balance ($)</label>
+          <input type="number" id="acc-balance" value="10000" />
+        </div>
+        <div>
+          <label>Riesgo (%)</label>
+          <input type="number" id="acc-risk" value="1" step="0.1" />
+        </div>
+      </div>
+
+      <!-- Niveles Calculados Automáticamente -->
+      <div class="levels-grid">
+        <div class="level-item">
+          <span>Dirección / Gatillo</span>
+          <strong id="lv-dir">ESPERAR</strong>
+        </div>
+        <div class="level-item">
+          <span>Lotaje Sugerido (Oro)</span>
+          <strong id="lv-lots">0.00 lotes</strong>
+        </div>
+        <div class="level-item">
+          <span>Zona Entrada (iFVG)</span>
+          <strong id="lv-entry">--</strong>
+        </div>
+        <div class="level-item">
+          <span>Stop Loss (Mecha Sweep)</span>
+          <strong id="lv-sl" class="text-red">--</strong>
+        </div>
+        <div class="level-item">
+          <span>Take Profit 1 (1:2 RR)</span>
+          <strong id="lv-tp1" class="text-green">--</strong>
+        </div>
+        <div class="level-item">
+          <span>Take Profit 2 (1:3 DOL)</span>
+          <strong id="lv-tp2" class="text-green">--</strong>
+        </div>
+      </div>
+
+      <!-- Patrones Clave Detectados -->
+      <div class="patterns-box">
+        <h3>Patrones Clave Detectados en Ejecución (M5 / M15)</h3>
+        <ul id="patterns-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fila 2: Escáner Multi-Temporalidad Completo -->
+  <section class="panel matrix-section">
+    <div class="panel-header">
+      <h2>3. Radiografía Multi-Temporalidad (M1 a 1D) — Fases A / M / D y Motivo de Espera</h2>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>TF</th>
+            <th>Fase AMD</th>
+            <th>Patrón Clave</th>
+            <th>Zona Precio</th>
+            <th>Sesgo</th>
+            <th>Estado / Por qué no entrar</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,28 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checklist Pre-Trade: AMD + Barrido + iFVG</title>
+  <title>Protocolo Automático XAUUSD — AMD + Barrido + iFVG</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>Protocolo de Entrada: AMD + iFVG</h1>
-    <p class="subtitle">No ejecutes ninguna orden hasta validar las reglas obligatorias.</p>
+  <div class="app-shell">
+    <!-- Encabezado -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="asset-badge">XAUUSD • ORO</span>
+        <div>
+          <h1>Protocolo Automático de Entrada</h1>
+          <p class="subtitle">Validación automática de AMD, Barrido de Liquidez, iFVG y Killzone NY</p>
+        </div>
+      </div>
 
-    <div class="progress-wrapper">
-      <div class="progress-bar" id="progress-bar"></div>
-    </div>
-    <div class="score-header">
-      <span id="score-text">Probabilidad del Setup: 0%</span>
-      <button id="reset-btn">Reiniciar</button>
-    </div>
+      <div class="header-meta">
+        <div class="meta-pill">
+          <span class="meta-label">Hora NY</span>
+          <strong id="ny-clock">--:--:--</strong>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Killzone</span>
+          <strong id="kz-status">--</strong>
+        </div>
+      </div>
+    </header>
 
-    <div id="checklist-container"></div>
+    <!-- Panel de Control Automático -->
+    <section class="control-card">
+      <div class="control-inputs">
+        <div class="input-group">
+          <label for="xau-api-key">API Key Twelve Data (opcional)</label>
+          <input
+            type="text"
+            id="xau-api-key"
+            placeholder="Pega tu API Key para datos en vivo..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="btn-row">
+          <button type="button" id="auto-scan-btn" class="btn-primary">⚡ Evaluar XAUUSD</button>
+          <button type="button" id="reset-btn" class="btn-ghost">Limpiar / Manual</button>
+        </div>
+      </div>
 
-    <div id="verdict-box" class="verdict blocked">
-      ⛔ OPERACIÓN BLOQUEADA: Faltan criterios obligatorios.
-    </div>
+      <div class="control-status">
+        <span id="auto-mode-badge" class="status-pill">Iniciando motor...</span>
+        <span id="auto-bias-readout" class="bias-pill">Dirección: --</span>
+      </div>
+    </section>
+
+    <!-- Medidor de Probabilidad -->
+    <section class="score-card">
+      <div class="score-top">
+        <span id="score-text" class="score-title">Probabilidad del Setup XAUUSD: 0%</span>
+        <span id="criteria-count" class="score-sub">0 / 6 criterios activos</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Lista de Confluencias -->
+    <section id="checklist-container" class="checklist-grid"></section>
+
+    <!-- Veredicto Final -->
+    <section id="verdict-box" class="verdict blocked">
+      ⛔ PROTOCOLO XAUUSD BLOQUEADO: Faltan criterios obligatorios del modelo.
+    </section>
   </div>
+
   <script src="app.js"></script>
 </body>
 </html>

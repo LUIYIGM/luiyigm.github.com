@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto-Radar XAUUSD + Gráfico en Vivo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="gold">XAUUSD</span>
+      <h1>Auto-Radar AMD + iFVG + Liquidez con Gráfico en Vivo</h1>
+    </div>
+    <div class="api-bar">
+      <input type="text" id="api-key-input" placeholder="API Key Twelve Data (opcional)" />
+      <button id="scan-btn">Escanear Ahora</button>
+      <span id="data-source-badge" class="badge">Cargando...</span>
+    </div>
+  </header>
+
+  <!-- Banner Principal de Decisión: BUY / SELL / NO ENTRAR -->
+  <section id="signal-banner" class="signal-banner wait">
+    <div class="signal-left">
+      <span class="signal-kicker">DECISIÓN AUTOMÁTICA DEL MOTOR</span>
+      <h2 id="signal-action">ANALIZANDO MERCADO...</h2>
+      <p id="signal-reason">Evaluando fases A / M / D, barridos de liquidez e iFVG en M1–1D.</p>
+    </div>
+    <div class="signal-right">
+      <div id="ny-clock">--:--:-- NY</div>
+      <div id="last-scan">Último escaneo: --</div>
+    </div>
+  </section>
+
+  <!-- Layout Dividido: Gráfico en Vivo + Tabla Automática -->
+  <main class="layout">
+    <section class="chart-card">
+      <div class="card-top">
+        <h2>Gráfico en Tiempo Real — XAUUSD</h2>
+        <div class="tf-buttons" id="tf-buttons">
+          <button data-tf="1" class="active">M1</button>
+          <button data-tf="5">M5</button>
+          <button data-tf="15">M15</button>
+          <button data-tf="30">M30</button>
+          <button data-tf="60">H1</button>
+          <button data-tf="240">H4</button>
+          <button data-tf="D">1D</button>
+        </div>
+      </div>
+      <div id="tv_chart_container" class="tv-box"></div>
+    </section>
+
+    <section class="table-card">
+      <div class="card-top">
+        <h2>Diagnóstico Automático (M1 – 1D)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>TF</th>
+              <th>Fase</th>
+              <th>Evento</th>
+              <th>Dirección</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="auto-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

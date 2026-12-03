@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist Pre-Trade: AMD + Barrido + iFVG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Protocolo de Entrada: AMD + iFVG</h1>
+    <p class="subtitle">No ejecutes ninguna orden hasta validar las reglas obligatorias.</p>
+
+    <div class="progress-wrapper">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <div class="score-header">
+      <span id="score-text">Probabilidad del Setup: 0%</span>
+      <button id="reset-btn">Reiniciar</button>
+    </div>
+
+    <div id="checklist-container"></div>
+
+    <div id="verdict-box" class="verdict blocked">
+      ⛔ OPERACIÓN BLOQUEADA: Faltan criterios obligatorios.
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

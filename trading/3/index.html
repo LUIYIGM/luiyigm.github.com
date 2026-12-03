@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador Visual AMD + iFVG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Entrenador Visual: AMD + Barrido + iFVG</h1>
+    <p id="step-explanation" class="info-box">Presiona "Siguiente Vela" para observar la formación del patrón paso a paso.</p>
+    
+    <canvas id="chartCanvas" width="800" height="400"></canvas>
+
+    <div class="controls">
+      <button id="prev-btn">⬅️ Vela Anterior</button>
+      <button id="next-btn" class="primary">Siguiente Vela ➡️</button>
+      <button id="reset-btn">Reiniciar Escenario</button>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

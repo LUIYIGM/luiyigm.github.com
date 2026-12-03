@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Operativa ICT - AMD + iFVG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">⚡ TERMINAL ICT: AMD + iFVG</div>
+    <div id="kz-status" class="kz-badge">Cargando sesión...</div>
+    <div id="clock" class="clock">00:00:00 NY</div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Columna 1: Checklist -->
+    <section class="panel">
+      <h2>1. Validación del Modelo</h2>
+      <div class="check-list">
+        <label><input type="checkbox" class="chk" /> Sesgo HTF y DOL marcados</label>
+        <label><input type="checkbox" class="chk" /> Acumulación previa identificada</label>
+        <label><input type="checkbox" class="chk" /> Barrido de liquidez confirmado</label>
+        <label><input type="checkbox" class="chk" /> Cierre con cuerpo creando iFVG</label>
+        <label><input type="checkbox" class="chk" /> Retesteo al 50% o borde del iFVG</label>
+      </div>
+      <div id="trade-signal" class="signal wait">ESPERANDO CONFLUENCIAS (0/5)</div>
+    </section>
+
+    <!-- Columna 2: Calculadora -->
+    <section class="panel">
+      <h2>2. Gestión de Riesgo</h2>
+      <label>Balance ($)</label>
+      <input type="number" id="bal" value="10000" />
+      <label>Riesgo (%)</label>
+      <input type="number" id="rsk" value="1" step="0.1" />
+      <label>Entrada (iFVG)</label>
+      <input type="number" id="ent" step="any" placeholder="Precio entrada" />
+      <label>Stop Loss (Mecha Barrido)</label>
+      <input type="number" id="stp" step="any" placeholder="Precio SL" />
+      <button id="btn-calc">Calcular Lotes (Forex)</button>
+      <div class="calc-out">
+        <p>Riesgo: <strong id="out-usd">$0</strong></p>
+        <p>Lotaje: <strong id="out-lot">0.00</strong></p>
+      </div>
+    </section>
+
+    <!-- Columna 3: Bitácora Rápida -->
+    <section class="panel">
+      <h2>3. Plan de Sesión (Hoy)</h2>
+      <textarea id="session-notes" placeholder="Anota aquí tus niveles clave de hoy:&#10;- Asia High / Low:&#10;- PDH / PDL:&#10;- Sesgo NY:"></textarea>
+      <button id="save-notes">Guardar Notas</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

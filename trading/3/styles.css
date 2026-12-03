@@ -1,0 +1,7 @@
+body { background: #0b0e14; color: #f1f5f9; font-family: system-ui, sans-serif; padding: 2rem; text-align: center; }
+.container { max-width: 840px; margin: 0 auto; }
+.info-box { background: #1e293b; border-left: 4px solid #38bdf8; padding: 1rem; border-radius: 6px; margin: 1rem 0; text-align: left; font-size: 0.95rem; min-height: 55px; }
+canvas { background: #131722; border: 1px solid #2a2e39; border-radius: 8px; width: 100%; height: auto; }
+.controls { margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; }
+button { padding: 0.7rem 1.3rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: white; font-weight: bold; cursor: pointer; }
+button.primary { background: #2563eb; border-color: #2563eb; }

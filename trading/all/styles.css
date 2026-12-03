@@ -1,0 +1,19 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: #090d16; color: #e2e8f0; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #111827; border-bottom: 1px solid #1f2937; }
+.brand { font-weight: 800; color: #38bdf8; letter-spacing: 0.5px; }
+.kz-badge { background: #1e293b; padding: 0.35rem 0.9rem; border-radius: 20px; font-size: 0.85rem; border: 1px solid #334155; }
+.clock { font-weight: bold; font-size: 1.2rem; color: #10b981; }
+.dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; padding: 1.5rem 2rem; }
+.panel { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 1.3rem; display: flex; flex-direction: column; }
+.panel h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #93c5fd; border-bottom: 1px solid #1f2937; padding-bottom: 0.5rem; }
+.check-list label { display: flex; align-items: center; gap: 10px; margin-bottom: 0.8rem; cursor: pointer; font-size: 0.95rem; }
+.check-list input { width: 18px; height: 18px; accent-color: #10b981; }
+.signal { margin-top: auto; padding: 0.9rem; text-align: center; border-radius: 6px; font-weight: bold; font-size: 0.9rem; }
+.signal.wait { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #d97706; }
+.signal.go { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #059669; }
+label { font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem; }
+input, textarea { width: 100%; background: #090d16; border: 1px solid #374151; color: white; padding: 0.55rem; border-radius: 6px; margin-top: 0.25rem; }
+textarea { flex: 1; min-height: 180px; resize: none; line-height: 1.5; }
+button { margin-top: 0.9rem; padding: 0.65rem; background: #2563eb; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.calc-out { display: flex; justify-content: space-between; margin-top: 1rem; background: #090d16; padding: 0.8rem; border-radius: 6px; }

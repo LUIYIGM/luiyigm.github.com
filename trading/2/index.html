@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monitor AMD & Killzones (ICT)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Monitor AMD & Killzones</h1>
+      <div id="ny-clock" class="clock">--:--:-- NY</div>
+    </header>
+
+    <section class="status-banner" id="amd-phase-banner">
+      <span class="label">FASE ACTUAL ESTIMADA:</span>
+      <h2 id="amd-phase-title">Calculando...</h2>
+      <p id="amd-phase-desc">Sincronizando horario de Nueva York...</p>
+    </section>
+
+    <div class="grid" id="sessions-grid"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
